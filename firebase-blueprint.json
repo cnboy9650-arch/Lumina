@@ -1,0 +1,534 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Real registered user profile and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Permanent unique account ID." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID owning this session." },
+        "email": { "type": "string", "description": "Registered email address." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "username": { "type": "string", "description": "Unique lowercase username." },
+        "bio": { "type": "string", "description": "User biography." },
+        "avatarBase64": { "type": "string", "description": "Cropped 1:1 profile picture encoded as base64." },
+        "passwordHash": { "type": "string", "description": "SHA-256 password hash for account login restoration." },
+        "onboardingStep": { "type": "integer", "description": "1=Username, 2=Profile Details, 3=Completed." },
+        "privateAccount": { "type": "boolean", "description": "Whether account is private." },
+        "messagePrivacy": { "type": "string", "description": "Everyone, Followers, or No One." },
+        "activityStatusVisible": { "type": "boolean", "description": "Show online activity status." },
+        "profileVisibility": { "type": "string", "description": "Public or Members Only." },
+        "notifyMessages": { "type": "boolean", "description": "Direct message notifications." },
+        "notifyFollowers": { "type": "boolean", "description": "New follower notifications." },
+        "notifyLikes": { "type": "boolean", "description": "Like notifications." },
+        "notifyComments": { "type": "boolean", "description": "Comment notifications." },
+        "notifyPush": { "type": "boolean", "description": "Master push notifications toggle." },
+        "notifyEmail": { "type": "boolean", "description": "Email digest notifications." },
+        "themeMode": { "type": "string", "description": "SYSTEM, LIGHT, or DARK." },
+        "language": { "type": "string", "description": "Display language preference." },
+        "mediaQuality": { "type": "string", "description": "HIGH, STANDARD, or DATA_SAVER." },
+        "dataSaver": { "type": "boolean", "description": "Reduce image resolution on cellular." },
+        "autoplayPref": { "type": "string", "description": "ALWAYS, WIFI_ONLY, or NEVER." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of account creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last profile update." }
+      },
+      "required": [
+        "userId",
+        "authUid",
+        "email",
+        "displayName",
+        "username",
+        "bio",
+        "avatarBase64",
+        "passwordHash",
+        "onboardingStep",
+        "privateAccount",
+        "messagePrivacy",
+        "activityStatusVisible",
+        "profileVisibility",
+        "notifyMessages",
+        "notifyFollowers",
+        "notifyLikes",
+        "notifyComments",
+        "notifyPush",
+        "notifyEmail",
+        "themeMode",
+        "language",
+        "mediaQuality",
+        "dataSaver",
+        "autoplayPref",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique username registry mapping handle to userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Account userId that owns this handle." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "username": { "type": "string", "description": "Normalized lowercase username." },
+        "email": { "type": "string", "description": "Registered email for username login lookup." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "avatarBase64": { "type": "string", "description": "User avatar." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "authUid", "username", "email", "displayName", "avatarBase64", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Real user photo post published to the platform.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Creator account userId." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "authorUsername": { "type": "string", "description": "Creator username." },
+        "authorDisplayName": { "type": "string", "description": "Creator display name." },
+        "authorAvatarBase64": { "type": "string", "description": "Creator profile picture." },
+        "imageUrl": { "type": "string", "description": "Firebase Storage HTTPS download URL for the uploaded post photo." },
+        "imageStoragePath": { "type": "string", "description": "Firebase Storage object path (posts/{authUid}/{postId}.jpg)." },
+        "imageBase64": { "type": "string", "description": "Legacy cropped photo data (empty when hosted in Firebase Storage)." },
+        "caption": { "type": "string", "description": "Post caption." },
+        "hashtags": { "type": "string", "description": "Space or comma separated hashtags." },
+        "locationTag": { "type": "string", "description": "Optional location name." },
+        "taggedUsernames": { "type": "string", "description": "Comma-separated tagged real usernames." },
+        "aspectRatioLabel": { "type": "string", "description": "1:1, 4:5, or 16:9." },
+        "commentsEnabled": { "type": "boolean", "description": "Whether comments are allowed on this post." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp." }
+      },
+      "required": [
+        "userId",
+        "authUid",
+        "authorUsername",
+        "authorDisplayName",
+        "authorAvatarBase64",
+        "imageBase64",
+        "caption",
+        "hashtags",
+        "locationTag",
+        "taggedUsernames",
+        "aspectRatioLabel",
+        "commentsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Real like record linking a user to a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Target post ID." },
+        "userId": { "type": "string", "description": "User ID who liked the post." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": ["postId", "userId", "authUid", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Real comment on a photo post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Target post ID." },
+        "userId": { "type": "string", "description": "Commenter user ID." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "authorUsername": { "type": "string", "description": "Commenter username." },
+        "authorDisplayName": { "type": "string", "description": "Commenter display name." },
+        "authorAvatarBase64": { "type": "string", "description": "Commenter profile picture." },
+        "text": { "type": "string", "description": "Comment text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": [
+        "postId",
+        "userId",
+        "authUid",
+        "authorUsername",
+        "authorDisplayName",
+        "authorAvatarBase64",
+        "text",
+        "createdAt"
+      ]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Real follow relationship between two registered users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "User ID of the follower." },
+        "followingId": { "type": "string", "description": "User ID of the user being followed." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": ["followerId", "followingId", "authUid", "createdAt"]
+    },
+    "FollowingEntry": {
+      "title": "FollowingEntry",
+      "description": "User-scoped following sub-collection entry stored at /users/{userId}/following/{targetUserId}.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "Account userId of the follower." },
+        "followingId": { "type": "string", "description": "Account userId of the followed user." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the follower." },
+        "targetUsername": { "type": "string", "description": "Cached username of the followed user." },
+        "targetDisplayName": { "type": "string", "description": "Cached display name of the followed user." },
+        "targetAvatarBase64": { "type": "string", "description": "Cached avatar of the followed user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of follow action." }
+      },
+      "required": [
+        "followerId",
+        "followingId",
+        "authUid",
+        "targetUsername",
+        "targetDisplayName",
+        "targetAvatarBase64",
+        "createdAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Real direct message thread between two registered users.",
+      "type": "object",
+      "properties": {
+        "userAId": { "type": "string", "description": "First participant userId." },
+        "userAUsername": { "type": "string", "description": "First participant username." },
+        "userADisplayName": { "type": "string", "description": "First participant display name." },
+        "userAAvatarBase64": { "type": "string", "description": "First participant avatar." },
+        "userATyping": { "type": "boolean", "description": "Whether userA is currently typing a message." },
+        "userBId": { "type": "string", "description": "Second participant userId." },
+        "userBUsername": { "type": "string", "description": "Second participant username." },
+        "userBDisplayName": { "type": "string", "description": "Second participant display name." },
+        "userBAvatarBase64": { "type": "string", "description": "Second participant avatar." },
+        "userBTyping": { "type": "boolean", "description": "Whether userB is currently typing a message." },
+        "userAUnreadCount": { "type": "integer", "description": "Unread message count for userA." },
+        "userBUnreadCount": { "type": "integer", "description": "Unread message count for userB." },
+        "lastMessageText": { "type": "string", "description": "Last message preview." },
+        "lastSenderId": { "type": "string", "description": "User ID of last message sender." },
+        "lastMessageRead": { "type": "boolean", "description": "Whether the latest message has been read by the recipient." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp." }
+      },
+      "required": [
+        "userAId",
+        "userAUsername",
+        "userADisplayName",
+        "userAAvatarBase64",
+        "userATyping",
+        "userBId",
+        "userBUsername",
+        "userBDisplayName",
+        "userBAvatarBase64",
+        "userBTyping",
+        "lastMessageText",
+        "lastSenderId",
+        "authUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real direct message inside a conversation with timestamp and read receipt.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "description": "Parent conversation ID." },
+        "senderId": { "type": "string", "description": "Sender user ID." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID." },
+        "text": { "type": "string", "description": "Message text." },
+        "imageBase64": { "type": "string", "description": "Optional shared image." },
+        "readByRecipient": { "type": "boolean", "description": "Whether the recipient has read this message." },
+        "readAt": { "type": "string", "format": "date-time", "description": "Server timestamp when the recipient read this message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": ["conversationId", "senderId", "authUid", "text", "imageBase64", "createdAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Private bookmark record linking a user to a saved post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Target post ID." },
+        "userId": { "type": "string", "description": "Account userId who bookmarked the post." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID owning this private bookmark." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": ["postId", "userId", "authUid", "createdAt"]
+    },
+    "PostReport": {
+      "title": "PostReport",
+      "description": "Report record created when a user flags a post for inappropriate content.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Reported post ID." },
+        "postAuthorId": { "type": "string", "description": "Account userId of the post creator." },
+        "postAuthorUsername": { "type": "string", "description": "Username of the post creator." },
+        "reporterUserId": { "type": "string", "description": "Account userId of the reporting user." },
+        "reporterUsername": { "type": "string", "description": "Username of the reporting user." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the reporting user." },
+        "reason": { "type": "string", "description": "Category/reason for reporting the post." },
+        "details": { "type": "string", "description": "Optional additional report notes." },
+        "status": { "type": "string", "description": "Moderation status, e.g. PENDING." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of the report." }
+      },
+      "required": [
+        "postId",
+        "postAuthorId",
+        "postAuthorUsername",
+        "reporterUserId",
+        "reporterUsername",
+        "authUid",
+        "reason",
+        "details",
+        "status",
+        "createdAt"
+      ]
+    },
+    "CollaborationRequest": {
+      "title": "CollaborationRequest",
+      "description": "Invitation sent when a post author tags or invites another user as a collaborator or mention.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Target post ID." },
+        "postImageBase64": { "type": "string", "description": "Thumbnail preview of the post." },
+        "postCaption": { "type": "string", "description": "Short caption preview of the post." },
+        "fromUserId": { "type": "string", "description": "Account userId of the post creator sending the invite." },
+        "fromUsername": { "type": "string", "description": "Username of the post creator." },
+        "fromDisplayName": { "type": "string", "description": "Display name of the post creator." },
+        "fromAvatarBase64": { "type": "string", "description": "Avatar of the post creator." },
+        "toUserId": { "type": "string", "description": "Account userId of the invited collaborator." },
+        "toUsername": { "type": "string", "description": "Username of the invited collaborator." },
+        "toDisplayName": { "type": "string", "description": "Display name of the invited collaborator." },
+        "requestType": { "type": "string", "description": "COLLABORATION or MENTION." },
+        "status": { "type": "string", "description": "PENDING, ACCEPTED, or DECLINED." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the actor." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last status update timestamp." }
+      },
+      "required": [
+        "postId",
+        "postImageBase64",
+        "postCaption",
+        "fromUserId",
+        "fromUsername",
+        "fromDisplayName",
+        "fromAvatarBase64",
+        "toUserId",
+        "toUsername",
+        "toDisplayName",
+        "requestType",
+        "status",
+        "authUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FcmDeviceToken": {
+      "title": "FcmDeviceToken",
+      "description": "Per-user Firebase Cloud Messaging registration token for push notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Account userId owning this device token." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID owning this device token." },
+        "fcmToken": { "type": "string", "description": "FCM registration token for this Android device." },
+        "platform": { "type": "string", "description": "Device platform, e.g. ANDROID." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of token refresh." }
+      },
+      "required": ["userId", "authUid", "fcmToken", "platform", "updatedAt"]
+    },
+    "PushNotificationEvent": {
+      "title": "PushNotificationEvent",
+      "description": "Real-time notification event for post likes, new messages, new followers, and collaboration requests.",
+      "type": "object",
+      "properties": {
+        "recipientUserId": { "type": "string", "description": "Account userId of the notification recipient." },
+        "senderUserId": { "type": "string", "description": "Account userId of the actor triggering the notification." },
+        "senderUsername": { "type": "string", "description": "Username of the actor." },
+        "senderDisplayName": { "type": "string", "description": "Display name of the actor." },
+        "type": { "type": "string", "description": "POST_LIKE, NEW_MESSAGE, NEW_FOLLOWER, or COLLABORATION_REQUEST." },
+        "title": { "type": "string", "description": "Notification title." },
+        "body": { "type": "string", "description": "Notification body text." },
+        "targetId": { "type": "string", "description": "Target entity ID (conversationId, userId, or postId)." },
+        "read": { "type": "boolean", "description": "Whether the recipient has read this notification." },
+        "delivered": { "type": "boolean", "description": "Whether the device has displayed this notification." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the actor." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of notification creation." }
+      },
+      "required": [
+        "recipientUserId",
+        "senderUserId",
+        "senderUsername",
+        "senderDisplayName",
+        "type",
+        "title",
+        "body",
+        "targetId",
+        "read",
+        "delivered",
+        "authUid",
+        "createdAt"
+      ]
+    },
+    "StoryHighlight": {
+      "title": "StoryHighlight",
+      "description": "Curated collection of past posts showcased as a Story Highlight on a user's profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Account userId owning this highlight." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID owning this highlight." },
+        "title": { "type": "string", "description": "Highlight title shown under the circular cover." },
+        "coverImageUrl": { "type": "string", "description": "Optional HTTPS URL for the highlight cover image." },
+        "coverImageBase64": { "type": "string", "description": "Optional base64 fallback for the highlight cover image." },
+        "postIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Ordered list of post IDs included in this highlight collection."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of highlight creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "userId",
+        "authUid",
+        "title",
+        "coverImageUrl",
+        "coverImageBase64",
+        "postIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour ephemeral photo story shared by a user in the top Stories tray.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Account userId of the story author." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the story author." },
+        "authorUsername": { "type": "string", "description": "Username of the story author." },
+        "authorDisplayName": { "type": "string", "description": "Display name of the story author." },
+        "authorAvatarBase64": { "type": "string", "description": "Avatar of the story author." },
+        "imageUrl": { "type": "string", "description": "HTTPS download URL of the story image in Firebase Storage." },
+        "imageStoragePath": { "type": "string", "description": "Firebase Storage path for cleanup on delete." },
+        "imageBase64": { "type": "string", "description": "Compressed base64 fallback image if Storage is unavailable." },
+        "caption": { "type": "string", "description": "Optional short caption overlay on the story." },
+        "locationTag": { "type": "string", "description": "Optional location tag for the story." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of story creation." },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Expiration timestamp (24 hours after creation)." }
+      },
+      "required": [
+        "userId",
+        "authUid",
+        "authorUsername",
+        "authorDisplayName",
+        "authorAvatarBase64",
+        "imageUrl",
+        "imageStoragePath",
+        "imageBase64",
+        "caption",
+        "locationTag",
+        "createdAt",
+        "expiresAt"
+      ]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Record of a user viewing a specific story.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "description": "Parent story ID." },
+        "viewerUserId": { "type": "string", "description": "Account userId of the viewer." },
+        "viewerUsername": { "type": "string", "description": "Username of the viewer." },
+        "viewerDisplayName": { "type": "string", "description": "Display name of the viewer." },
+        "viewerAvatarBase64": { "type": "string", "description": "Avatar of the viewer." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the viewer." },
+        "viewedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when the story was viewed." }
+      },
+      "required": [
+        "storyId",
+        "viewerUserId",
+        "viewerUsername",
+        "viewerDisplayName",
+        "viewerAvatarBase64",
+        "authUid",
+        "viewedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profiles."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowingEntry" },
+      "description": "Per-user following sub-collection tracking followed accounts."
+    },
+    "/users/{userId}/highlights/{highlightId}": {
+      "schema": { "$ref": "#/entities/StoryHighlight" },
+      "description": "Per-user Story Highlights sub-collection showcasing curated collections of past posts."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique username reservation registry."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public photo posts created by registered users."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments sub-collection nested under a specific post."
+    },
+    "/post_likes/{likeId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Likes on photo posts."
+    },
+    "/post_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Legacy top-level comments on photo posts."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "Follow relationships between registered users."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct message conversations between registered users."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Direct messages inside a conversation."
+    },
+    "/saved_posts/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "Private saved/bookmarked posts visible only to the owner."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PostReport" },
+      "description": "User-submitted content reports for inappropriate posts."
+    },
+    "/collaboration_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CollaborationRequest" },
+      "description": "Real-time collaboration and mention requests between users."
+    },
+    "/fcm_tokens/{tokenDocId}": {
+      "schema": { "$ref": "#/entities/FcmDeviceToken" },
+      "description": "Private per-user FCM device tokens used by Cloud Messaging."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/PushNotificationEvent" },
+      "description": "Real-time push notification events for new messages, followers, and collaboration requests."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour user photo stories."
+    },
+    "/stories/{storyId}/views/{viewerId}": {
+      "schema": { "$ref": "#/entities/StoryView" },
+      "description": "Viewer receipts for each story."
+    }
+  }
+}

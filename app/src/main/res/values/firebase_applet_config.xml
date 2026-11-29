@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-lumina-2b7219b4-c231-422e-9cf4-5f8153d817ed</string>
+    <string name="recaptcha_site_key" translatable="false">6Ld5vTYuAAAAAKg-BBFAICGj1iAmtftQTDHFro_X</string>
+</resources>

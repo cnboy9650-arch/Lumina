@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Lumina</string>
+    <string name="brand_tagline">Curate light, moments, and meaningful connections.</string>
+    <string name="auth_google_sign_in">Continue with Google</string>
+    <string name="auth_login_title">Welcome Back</string>
+    <string name="auth_signup_title">Create Account</string>
+    <string name="auth_email_label">Email or Gmail address</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_create_account">Create New Account</string>
+    <string name="auth_have_account">Already have an account? Sign In</string>
+    <string name="onboarding_step1_title">What\'s your name?</string>
+    <string name="onboarding_step1_subtitle">Add your display name so people can recognize you.</string>
+    <string name="onboarding_step2_title">Choose your username</string>
+    <string name="onboarding_step2_subtitle">Pick a unique username for your profile.</string>
+    <string name="onboarding_step3_title">Complete your profile</string>
+    <string name="onboarding_step3_subtitle">Add a profile photo and short bio.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_profile">Profile</string>
+    <string name="upload_title">New Post</string>
+    <string name="upload_publish">Share</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="settings_title">Settings</string>
+</resources>

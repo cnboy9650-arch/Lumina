@@ -1,0 +1,6 @@
+{
+  "name": "Lumina",
+  "description": "A modern, Instagram-inspired visual social media and real-time messaging platform with AI creative studio and location discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
